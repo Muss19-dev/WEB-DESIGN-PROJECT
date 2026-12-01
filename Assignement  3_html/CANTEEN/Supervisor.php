@@ -276,7 +276,7 @@ $productResult =mysqli_query($con,$productQuery);
 
         <tr>
         <td><?php echo $row['ProductName']; ?></td>
-        <td><?php echo $row['Image']; ?></td>
+        <td><img src="../PICTURES/<?php echo $row['Image']; ?>" width="50" height="50"></td>
         <td><?php echo $row['Category']; ?></td>
         <td><?php echo $row['Price']; ?></td>
         <td><?php echo $row['Quantity']; ?></td>

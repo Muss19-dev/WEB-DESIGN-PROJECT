@@ -167,7 +167,7 @@ while($row =
 }
 ?>
 
-</table>
+</table><br>
 
 <footer>
 
