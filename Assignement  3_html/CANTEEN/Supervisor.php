@@ -65,12 +65,17 @@ if(isset($_POST['changePrice']))
 
     if(!mysqli_query($con,$sql2))
     {
-        echo "Error! "
-             . mysqli_error($con);
+        if(mysqli_affected_rows($con) < 0){
+            echo "No changes were made. Item not found";
+        } else {
+            echo "Item's Price updated successfully!";
+        }
+        
     }
     else
     {
-        echo "Item's Price updated successfully!";
+        echo "Error while updating the product price! "
+             . mysqli_error($con);
     }
 }
 if(isset($_POST['addQuantity']))
@@ -83,12 +88,16 @@ if(isset($_POST['addQuantity']))
 
     if(!mysqli_query($con,$sql3))
     {
-        echo "Error! "
-             . mysqli_error($con);
+        if(mysqli_affected_rows($con) < 0){
+            echo "No changes were made. Product not found";
+        } else {
+            echo "Product Quantity updated successfully!";
+        }
     }
     else
     {
-        echo "Item's Quantity updated successfully!";
+       echo "Error while updating the product quantity! "
+             . mysqli_error($con);
     }
 }
 if(isset($_POST['deleteProduct']))
@@ -98,12 +107,17 @@ if(isset($_POST['deleteProduct']))
 
     if(!mysqli_query($con,$deleteQuery))
     {
-        echo "Error! "
-             . mysqli_error($con);
+        if(mysqli_affected_rows($con) < 0){
+            echo "No changes were made. Product not found";
+        } else {
+            echo "Item deleted successfully!";
+        }
+        
     }
     else
     {
-        echo "Item deleted successfully!";
+        echo "Error while deleting the product! "
+             . mysqli_error($con);;
     }
 }
 $productQuery ="SELECT * FROM product";
@@ -112,173 +126,169 @@ $productResult =mysqli_query($con,$productQuery);
 ?>
 
 <html>
-<head>
-<title>
-AUCA Canteen - Supervisor Dashboard
-</title>
-<link rel="stylesheet" type="text/css" href="Supervisor.css">
-</head>
-<body>
-<h3>WELCOME BACK!</h3>
+    <head>
+        <title>
+            AUCA Canteen - Supervisor Dashboard
+        </title>
+        <link rel="stylesheet" type="text/css" href="Supervisor.css">
+    </head>
+    <body>
+        <h3>WELCOME BACK!</h3>
 
-<div class="navbar">
+        <div class="navbar">
 
-    <div>
-        <img
-        src="../PICTURES/auca2.jpg"
-        alt=""
-        id="img">
-    </div>
+            <div>
+                <img
+                src="../PICTURES/auca2.jpg"
+                alt=""
+                id="img">
+            </div>
 
-    <div>
-        STOCK MANAGEMENT
-    </div>
+            <div>
+                STOCK MANAGEMENT
+            </div>
 
-    <div>
-        <img
-        src="../PICTURES/auca2.jpg"
-        alt=""
-        id="img">
-    </div>
+            <div>
+                <img
+                src="../PICTURES/auca2.jpg"
+                alt=""
+                id="img">
+            </div>
 
-</div>
+        </div>
 
-<div class="div1">
+        <div class="div1">
 
-<br>
+        <br>
 
-<div class="div2">
+            <div class="div2">
 
-<div>
+                <div id="m">
 
-<h4>
-Add New Item
-</h4>
+                    <h4>
+                        Add New Item
+                    </h4>
 
-<pre>
-     <form action="Supervisor.php" method="post">
+                    <pre>
+                        <form action="Supervisor.php" method="post">
 
-         PRODUCT NAME:<input type="text" name="prodName" required>
 
-           IMAGE NAME:<input type="text" name="image"required>
 
-             CATEGORY:<input type="text" name="category" required>
 
-                PRICE:<input type="number" name="price" required>
+     PRODUCT NAME: <input type="text" name="prodName" required>
 
-             QUANTITY:<input type="number" name="quantity" required>
+    PRODUCT IMAGE: <input type="file" name="image" accept="image/*">
 
-               STATUS:<input type="text" name="status" required>
+         CATEGORY: <input type="text" name="category" required>
 
-               <input type="submit" name="newItem" value="ADD ITEM">
+            PRICE: <input type="number" name="price" required>
 
-               <input type="reset" value="CANCEL">
-     </form>
-</pre>
+         QUANTITY: <input type="number" name="quantity" required>
 
-</div>
+           STATUS: <input type="text" name="status" required>
 
-<div class="div3">
+            <input type="submit" name="newItem" value="ADD ITEM">     <input type="reset" value="CANCEL">
+                        </form>
+                    </pre>
 
-<div>
+                </div>
 
-<h4>Update Item Price</h4>
+                <div class="div3">
 
-<pre>
-     <form action="Supervisor.php"method="post">
+                    <div class="box">
 
-           ITEM NAME:<input type="text" name="itemName"required>
+                        <h4>Update Item Price</h4>
 
-           NEW PRICE:<input type="number" name="newPrice" required>
+                        <pre>
+                            <form action="Supervisor.php"method="post">
 
-         <input type="submit" name="changePrice" value="UPDATE">
+    ITEM NAME: <input type="text" name="itemName"required>
 
-         <input type="reset" value="CANCEL">
-     </form>
-</pre>
+    NEW PRICE: <input type="number" name="newPrice" required>
 
-</div>
+                <input type="submit" name="changePrice" value="UPDATE">     <input type="reset" value="CANCEL">
+                            </form>
+                        </pre>
 
-<div>
+                    </div>
 
-<h4>Adjust Stock Quantity</h4>
+                    <div class="box">
 
-<pre>
-     <form action="Supervisor.php" method="post">
+                        <h4>Adjust Stock Quantity</h4>
 
-           PRODUCT NAME:<input type="text" name="productName" required>
+                        <pre>
+                            <form action="Supervisor.php" method="post">
 
-         ADDED QUANTITY:<input type="number" name="addedQuantity" required>
+      PRODUCT NAME: <input type="text" name="productName" required>
 
-          <input type="submit" name="addQuantity" value="ADJUST">
+    ADDED QUANTITY: <input type="number" name="addedQuantity" required>
 
-          <input type="reset" value="CANCEL">
-     </form>
-</pre>
+                <input type="submit" name="addQuantity" value="ADJUST">     <input type="reset" value="CANCEL">
+                            </form>
+                        </pre>
 
-</div>
+                    </div>
+                    <div class="box">
 
-<div>
+                        <h4>Delete Product</h4>
 
-<h4>Delete Product</h4>
+                        <pre>
+                            <form action="Supervisor.php" method="post">
 
-<pre>
-     <form action="Supervisor.php" method="post">
+    PRODUCT NAME: <input type="text" name="deleteItem" required>
 
-          PRODUCT NAME:<input type="text" name="deleteItem" required>
+                  <input type="submit" name="deleteProduct" value="DELETE">
+                            </form>
+                        </pre>
 
-         <input type="submit" name="deleteProduct" value="DELETE">
-     </form>
-</pre>
+                    </div>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-</div>
+        </div><br>
 
-</div>
+        <div class="div4">
+            <h2>Current Inventory</h2>
 
-<div>
-<h2>Current Inventory</h2>
+            <table border="1">
 
-<table border="1">
+                <tr>
 
-<tr>
+                    <th>Product</th>
+                    <th>Image</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
 
-<th>Product</th>
-<th>Image</th>
-<th>Category</th>
-<th>Price</th>
-<th>Quantity</th>
-<th>Status</th>
+                </tr>
 
-</tr>
+        </div>
 
-</div>
+        <?php
 
-<?php
+        while($row =
+            mysqli_fetch_assoc($productResult))
+        {
+        ?>
 
-while($row =
-      mysqli_fetch_assoc($productResult))
-{
-?>
+        <tr>
+        <td><?php echo $row['ProductName']; ?></td>
+        <td><?php echo $row['Image']; ?></td>
+        <td><?php echo $row['Category']; ?></td>
+        <td><?php echo $row['Price']; ?></td>
+        <td><?php echo $row['Quantity']; ?></td>
+        <td><?php echo $row['Status']; ?></td>
+        </tr>
 
-<tr>
-<td><?php echo $row['ProductName']; ?></td>
-<td><?php echo $row['Image']; ?></td>
-<td><?php echo $row['Category']; ?></td>
-<td><?php echo $row['Price']; ?></td>
-<td><?php echo $row['Quantity']; ?></td>
-<td><?php echo $row['Status']; ?></td>
-</tr>
+        <?php
+        }
+        ?>
 
-<?php
-}
-?>
-
-</table>
-
-</body>
+            </table>
+        <br>
+    </body>
 
 </html>
